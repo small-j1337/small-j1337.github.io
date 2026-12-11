@@ -150,62 +150,119 @@
             flex-direction: column;
             align-items: center;
         }
-        .grid-container{
+        .introduction-section{
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
-            flex-wrap: wrap;
-            width: 90vw;
-            margin-top: 5vw;
+            margin-top: 2em;
+            margin-left: 5em;
+            margin-right: 5em;
+            margin-bottom: 2em;
         }
-        .grid-item{
-            position: relative;
-            width: 25%;
-            margin: 0.5vw;
-            aspect-ratio: 1/1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: grid-item 1s linear;
-            animation-timeline: view();
-            animation-range: entry 0% cover 20%;
+        .introduction-section img{
+            width: clamp(220px,30vw,800px);
+            margin: 1em;
+            border-radius: 5px;
         }
-        .grid-item img{
-            width: 100%;
-            position: absolute;
+        .introduction-text{
+            margin-top: 2em;
+            margin-right: 2em;
+            margin-left: 5em;
         }
-        .grid-item p{
-            position: absolute;
-            color: white;
-            font-size: 2vw;
+        .introduction-text h1{
+            font-family: small-j-studio, sans-serif;
+        }
+        .introduction-text p{
             font-family: small-j-studio;
-            width: 80%;
+        }
+        .button-carousel{
+            display: flex;
+            font-family: small-j-studio, sans-serif;
+            justify-content: center;
+            align-items: center;
+        }
+        .highlight-card{
+            display: flex;
             text-align: center;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: rgb(25, 39, 85);
+            color: white;
+            padding-top: 5em;
+            padding-bottom: 5em;
+            width: clamp(200px, 27.5vw, 500px);
+            margin: 1em;
         }
-        #center-picture:hover{
-            cursor: url('/cursor-icon.png'), auto !important;
+        .highlight-card h2{
+            font-size: clamp(30px, 5vw, 90px);
+            margin: 0.75em;
         }
-        .damage-overlay{
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(255,0,0,0.5);
-            opacity: 0;
-            transition: opacity 0.1s ease;
+        .highlight-card button{
+            font-family: small-j-studio;
+            background-color: transparent;
+            border: 1px solid white;
+            color: white;
+            font-size: clamp(25px, 4vw, 40px);
+            cursor: pointer;
+            padding: 0.2em;
+            border-radius: 5px;
+            transition: background-color 0.25s ease;
         }
-        .damage-overlay.show{
-            opacity: 1;
+        .highlight-card button:hover{
+            background-color: white;
+            color: rgb(25, 39, 85);
         }
+        .contact-block{
+            font-family: small-j-studio, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgb(209, 236, 255);
+            width: 87.5%;
+        }
+        .contact-block img{
+            width: clamp(200px,30vw,500px);
+        }
+        .contact-info p{
+            font-size: clamp(25px, 2.5vw, 40px);
+        }
+        .contact-info a{
+            text-decoration: none !important;
+            scale: 1 !important;
+            transition: scale 0.25s ease !important;
+        }
+        .contact-info a:hover{
+            scale: 1.25 !important;
+        }
+
         @media(max-width: 770px){
-            .grid-container{
-                width: 100vw;
-            }
-            .grid-item{
-                width: 30%;
-            }
-            .grid-item p{
-                font-size: 3.5vw;
-            }
+          .introduction-section{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 1em;
+          }
+          .introduction-text{
+            margin: 1.5em;
+          }
+          .introduction-text h1{
+            text-align: center;
+          }
+          .button-carousel{
+            flex-direction: column;
+          }
+          .highlight-card{
+            width: clamp(200px, 80vw, 500px);
+          }
+          .contact-block{
+            flex-direction: column;
+            text-align: center;
+          }
+          .contact-info{
+            margin-top: 2em;
+          }
         }
     </style>
     <div class = "mobile-overlay" id = "mobile-overlay">
@@ -214,7 +271,6 @@
             <li id = "home-mobile-button"><a  href = "/">Home</a></li>
             <li id = "projects-mobile-button"><a href = "/projects/">My Projects</a></li>
             <li id = "community-mobile-button"><a href = "/community/">Community</a></li>
-            
         </ul>
     </div>
     <div class = "container">
@@ -232,21 +288,35 @@
         <h1 class = "title">JERRY LIANG</h1>
     </div>
     <div class = "main-content-wrapper">
-        <div class = "main-content">
-            <div class = "grid-container">
-                <div class = "grid-item"><img src = "/index-grid/image-2.jpg"></div>
-                <div class = "grid-item" style = "background-color: rgb(20, 66, 94)"><p>Engineering <br>@ CWRU</p></div>
-                <div class = "grid-item"><img src = "/index-grid/image-5.png"></div>
-                <div class = "grid-item" style = "background-color: rgb(33, 101, 144)"><p>Artist</p></div>
-                <div class = "grid-item" id = "center-picture"><audio id="damage-sound" src="/sounds/minecraft-damage.mp3" preload="auto"></audio><img src = "/index-grid/image-1.jpg"><div class = "damage-overlay"></div></div>
-                <div class = "grid-item"><img src = "/index-grid/image-3.jpg"></div>
-                <div class = "grid-item" style = "background-color: rgb(34, 149, 162)"><p>Leader</p></div>
-                <div class = "grid-item"><img src = "/index-grid/image-4.jpg"></div>
-                <div class = "grid-item" style = "background-color: rgb(66, 108, 232)"><p>World Builder</p></div>
-                
+       <section class = "introduction-section">
+            <img src = "jerry-hk.jpg" alt = "Me doing a pose at Hong Kong Bruce Lee statue">
+            <div class = "introduction-text">
+                <h1>ABOUT ME</h1>
+                <p>Hi there! My name is Jerry Liang and I am currently an undergraduate student studying Computer Engineering at Case Western Reserve University, Cleveland, OH. My hometown is in Mountain View CA, where I found my interest in engineering through various programs. Through studying computer engineering, I hope to gain insight about how computer architecture, electrical systems, and programming all come together to create my own little custom devices. <br><br> Outside of academics, you can find me making 3D models on blender, taking walks around campus, playing on a Minecraft server, or editing short form videos about college life.
+</p>
             </div>
-        </div>
-        
+       </section>
+       <section class = "button-carousel">
+            <div class = "highlight-card">
+                <h2>MY<br>PROJECTS</h2>
+                <button onclick = "location.assign('/projects')">enter gallery</button>
+            </div>
+            <div class = "highlight-card">
+                <h2>MY<br>COMMUNITY</h2>
+                <button onclick = "location.assign('/community')">clubs & teams</button>
+            </div>
+            <div class = "highlight-card">
+                <h2>MY<br>SKILLS</h2>
+                <button>coming soon</button>
+            </div>
+       </section>
+       <section class = "contact-block">
+            <div class = "contact-info">
+                <h2>CONTACT ME</h2>
+                <p>Looking forward to hearing from you! <br><br> Email: <a href = "mailto:name@example.com">jerryliang.mv@gmail.com</a></p>
+            </div>
+            <img src = "jerry-and-spartie.webp" alt = "My university mascot and I in a picture">
+       </section>
     </div>
     <footer class = "footer">
             <div class = "icons">
@@ -263,30 +333,7 @@
         }); 
     </script>
     <script>
-        let damageCount = 0;
-        const centerImage = document.getElementById("center-picture");
-        const damageSound = document.getElementById("damage-sound");
-        const damageOverlay = document.querySelector(".damage-overlay");
-
-        function showMessage(){
-            alert("You have hit Jerry " + damageCount + " times already. Try being more gentle to him :))");
-        }
-
-        centerImage.addEventListener('click',()=>{
-            damageSound.currentTime = 0;
-            damageSound.play();
-            damageOverlay.classList.add('show');
-            damageCount = damageCount + 1;
-            console.log(damageCount);
-
-             setTimeout(() => {
-                damageOverlay.classList.remove('show');
-            }, 250);
-
-            if(damageCount%10 ===0){
-                showMessage();
-            }
-        });
+       
     </script>
     <script src = "/navbar.js"></script>
 </body>
