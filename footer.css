@@ -25,8 +25,8 @@
     align-items: center;
 }
 .copyright{
-    font-family: din-alternate, sans-serif;
-    font-size: clamp(10px,2.5vw,15px);
+    font-family: small-j-studio, sans-serif;
+    font-size: clamp(10px,4vw,20px);
 }
 .instagram-logo{
     width: clamp(20px,4vw,24px);

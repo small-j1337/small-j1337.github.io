@@ -158,9 +158,9 @@
         transform: translateX(30px);
         list-style-type: none;
         text-align: center;
-        padding: 5px;
+        padding: 10px;
         font-size: 25px;
-        font-family: jost, sans-serif;
+        font-family: small-j-studio, sans-serif;
         animation: mobile-links 0.25s forwards;
         width: 75%;
         margin: 5px;
