@@ -51,15 +51,17 @@
     .title{
         position: absolute;
         z-index: 150;
+        text-align: center;
         color: white;
         animation: site-title 2.5s forwards;
-        top: 12.5vw;
-        font-family: jost;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        font-family: small-j-studio, sans-serif;
         font-size: clamp(30px,6vw,100px) !important;
-        margin-left: clamp(20px,5vw,100px);
         font-weight: 700;
-        border: clamp(2px,1vw,20px) solid white;
-        padding: clamp(1px,0.5vw,5px);
+        border: clamp(2px,1vw,10px) solid white;
+        padding: clamp(2px,1vw,10px);
     }
     .main-content-wrapper{
         width: 100vw;
@@ -158,11 +160,15 @@
             justify-content: center !important;
             align-items: center !important;
             display: flex;
+            position: relative;
         }
         .title{
-           position: static;
+           position: absolute;
+           left: 50%;
+           top: 50%;
+           transform: translate(-50%, -50%);
            margin: 0;
-           font-size: clamp(30px, 10vw, 100px) !important;
+           font-size: clamp(30px, 10vw, 80px) !important;
         }
     }
 </style>

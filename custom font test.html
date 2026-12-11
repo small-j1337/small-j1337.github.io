@@ -21,21 +21,35 @@
         justify-content: center;
         align-items: center;
     }
-    h1{
+    .custom-button{
         font-family: small-j-studio;
         font-size: 2.5em;
         color: black;
+        margin: 0.5em;
+        background-color: transparent;
+        border: 2px solid black;
+        border-radius: 0.25em;
+        cursor: pointer;
+        transition: background-color 0.25s ease;
         /*
         -webkit-text-stroke: 15px black;
         paint-order: stroke fill;
         */
     }
+    p{
+        margin: 0.25em;
+    }
+    .custom-button:hover{
+        background-color: black;
+        color: white;
+    }
+
     mark{
         background-color: bisque;
     }
 </style>
 <body style = "overflow: hidden;">
-    <h1>"the best way to avoid having a bad day <mark>is to wake up at night."</mark></h1>
+    <button class = "custom-button"><p>latest news</p></button>
 </body>
 
 </html>
