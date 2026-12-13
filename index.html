@@ -235,6 +235,21 @@
         .contact-info a:hover{
             scale: 1.25 !important;
         }
+        #community-card{
+            background-image: linear-gradient(rgba(13, 19, 41, 0.7), rgba(13, 19, 41, 0.7)), url("community-card-bg.jpg");
+            background-size: cover;
+            background-position: center center;
+        }
+        #projects-card{
+            background-image: linear-gradient(rgba(13, 19, 41, 0.7), rgba(13, 19, 41, 0.7)), url("project-card-bg.jpg");
+            background-size: cover;
+            background-position: center center;
+        }
+        #skills-card{
+            background-image: linear-gradient(rgba(13, 19, 41, 0.7), rgba(13, 19, 41, 0.7)), url("skills-card-bg.jpg");
+            background-size: cover;
+            background-position: center center;
+        }
 
         @media(max-width: 770px){
           .introduction-section{
@@ -297,15 +312,15 @@
             </div>
        </section>
        <section class = "button-carousel">
-            <div class = "highlight-card">
+            <div class = "highlight-card" id = "projects-card">
                 <h2>MY<br>PROJECTS</h2>
                 <button onclick = "location.assign('/projects')">enter gallery</button>
             </div>
-            <div class = "highlight-card">
+            <div class = "highlight-card" id = "community-card">
                 <h2>MY<br>COMMUNITY</h2>
                 <button onclick = "location.assign('/community')">clubs & teams</button>
             </div>
-            <div class = "highlight-card">
+            <div class = "highlight-card" id = "skills-card">
                 <h2>MY<br>SKILLS</h2>
                 <button>coming soon</button>
             </div>
