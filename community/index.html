@@ -66,80 +66,69 @@
     .main-content-wrapper{
         width: 100vw;
         z-index: 900;
-        background: linear-gradient(180deg,rgb(225, 240, 240),rgb(255,255,255));;
+        background: white;
         position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
     }
-    .main-content{
+    .community-content{
+        margin-top: 2em; 
+        display: grid;
+        place-items: center;
+        width: 90vw;
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+    .community-item{
+        border: 1px solid black;
         display: flex;
         flex-direction: column;
         align-items: center;
-        align-self: center;
-        width: 100vw;
-    }
-    .icons-container{
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-evenly;
-    }
-    .icon{
-        width: 30vw;
-        height: 30vw;
-        margin-top: 2vw;
-        overflow: clip;
-        position: relative;
-    }
-    .icon img{
-        width: 100%;
-        transition: scale 0.25s ease;
-        position: absolute;
-    }
-    .icon img:hover{
-        scale: 1.1;
-        cursor: pointer;
-    }
-    .icon-overlay{
-       transform: translateY(100%);
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: rgba(0,0,0,0.75);
-        pointer-events: none;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-family: jost;
-        transition: transform 0.75s ease;
-        overflow: clip;
-    }
-    .icon:hover .icon-overlay{
-        transform: translateY(0);
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        background-color: rgba(0, 0, 0, 0.75);
-        pointer-events: none;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-family: jost;
-        z-index: 999;
-    }
-    .icon-overlay p{
-        text-align: center;
+        justify-content: flex-start;
+        padding: 2em;
         width: 75%;
+        height: clamp(800px,55vw,1200px);
+        margin: 1em;
     }
-    @media(max-width: 770px){
-        .icon{
-            width: 40vw;
-            height: 40vw;
+    .community-item img{
+        width: 90%;
+    }
+    .community-item h2{
+        font-family: small-j-studio, jost, sans-serif;
+        text-align: center;
+        font-size: clamp(55px, 3vw, 100px);
+        margin-top: 1em;
+    }
+    .community-item p{
+        text-wrap: pretty;
+        text-align: center;
+        font-family: small-j-studio;
+        font-size: clamp(30px, 2vw, 80px);
+        flex: 1;
+    }
+    .community-item button{
+        font-family: small-j-studio;
+        background-color: transparent;
+        border: 1px solid black;
+        padding: 0.5em;
+        margin-top: 1em;
+        cursor: pointer;
+        font-size: clamp(30px, 2vw, 80px);
+        transition: background-color 0.25s ease;
+        justify-self: flex-end;
+    }
+    .community-item button:hover{
+        background-color: black;
+        color: white;
+    }
+    @media(max-width: 1200px){
+        .community-content{
+            grid-template-columns: 1fr 1fr;
         }
+    }
+    
+    @media(max-width: 770px){
+        
         .container{
             width: 100vw;
             height: 75vw;
@@ -151,12 +140,15 @@
             display: flex;
         }
         .title{
-           position: absolute;
-           left: 50%;
+            position: absolute;
+            left: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
-           margin: 0;
-           font-size: clamp(30px, 10vw, 100px) !important;
+            margin: 0;
+            font-size: clamp(30px, 10vw, 100px) !important;
+        }
+        .community-content{
+            grid-template-columns: 1fr;
         }
     }
 </style>
@@ -181,40 +173,63 @@
         </nav>
         <h1 class = "title">COMMUNITY</h1>
     </div>
-    <div class = "main-content-wrapper">
-        <div class = "main-content">
-            <div class = "icons-container">
-                <a class = "icon" href = "https://caserocketteam.org/" target = "_blank"><img src = "/logos/crt-logo.jpg">
-                    <div class = "icon-overlay"><p>Case Rocket Team</p></div>
-                </a>
-                <a class = "icon" href = "https://freestyleacademy.rocks/~JerryL/" target = "_blank"><img src = "/logos/freestyle-academy-logo.png">
-                    <div class = "icon-overlay"><p>Freestyle Academy</p></div>
-                </a>
-                <a class = "icon" href = "https://sites.google.com/mvla.net/mvhs-ambassadors/home" target = "_blank"><img src = "/logos/amb logo.png">
-                    <div class = "icon-overlay"><p>MVHS Ambassadors</p></div>
-                </a>
-                
-                <a class = "icon" href = "https://cengclass.org/" target = "_blank"><img src = "/logos/ceng logo.jpg">
-                    <div class = "icon-overlay"><p>Computer Engineers of the Next Generation</p></div>
-                </a>
-                <a class = "icon" href = "https://cosmos382.wixsite.com/ucicosmos2024" target = "_blank"><img src = "/logos/cosmos logo.jpg">
-                    <div class = "icon-overlay"><p>UCI COSMOS 2024</p></div>
-                </a>
-                <a class = "icon" href = "https://garage803racing.org/" target = "_blank"><img src = "/logos/g803 logo.png">
-                    <div class = "icon-overlay"><p>Garage 803 Racing</p></div>
-                </a>
-                <a class = "icon" href = "https://www.mvslammagazine.com/" target = "_blank"><img src = "/logos/slam logo.jpeg">
-                    <div class = "icon-overlay"><p>MVHS SLAM Magazine</p></div>
-                </a>
-                <a class = "icon" href = "https://mvhacks.io" target = "_blank"><img src = "/logos/mvhacks logo.png">
-                    <div class = "icon-overlay"><p>Mountain View Hacks</p></div>
-                </a>
-                <a class = "icon" href = "https://instagram.com/mvhs.bc2m" target = "_blank"><img src = "/logos/bc2m logo.jpeg">
-                    <div class = "icon-overlay"><p>MVHS Bring Change to Mind Club</p></div>
-                </a>
-                
-            </div>
-        </div>
+    <main class = "main-content-wrapper">
+        <section class = "community-content">
+           <div class = "community-item" style = "background-color: rgb(255, 233, 233);">
+                <img src = "/logos/crt-logo.jpg" alt = "case rocket team logo">
+                <h2>CASE ROCKET TEAM</h2>
+                <p><br>College competitive rocketry team based in Case Western Reserve University, Cleveland, OH. Participates in the International Rocket Engineering Competition in Texas every summer.</p>
+                <button onclick = "location.assign('https://caserocketteam.org/')">visit website</button>
+           </div>
+           <div class = "community-item" style = "background-color: rgb(255, 240, 230);">
+                <img src = "/logos/freestyle-academy-logo.png" alt = "freestyle academy logo">
+                <h2>FREESTYLE ACADEMY</h2>
+                <p><br>Two year supplementary high school program focused on digital communication and visual storytelling. Nuanced focus placed on digital media and web development through various Adobe programs.</p>
+                <button onclick = "location.assign('https://freestyleacademy.rocks/~JerryL/')">visit website</button>
+           </div>
+           <div class = "community-item" style = "background-color: rgb(225, 243, 255);">
+                <img src = "/logos/amb logo.png" alt = "mvhs ambassadors logo">
+                <h2>MVHS AMBASSADORS</h2>
+                <p><br>One of two Mountain View High School's largest leadership programs dedicated to hosting school events to foster inclusiveness across campus. Ran by 7 committees to promote wellness, unity, and mental health.</p>
+                <button onclick = "location.assign('https://sites.google.com/mvla.net/mvhs-ambassadors/home')">visit website</button>
+           </div>
+           <div class = "community-item" style = "background-color: rgb(249, 241, 255);">
+                <img src = "/logos/ceng logo.jpg" alt = "ceng class logo">
+                <h2>CENG CODING CLASS</h2>
+                <p><br>High school student run nonprofit organization dedicated to providing free online computer courses to elementary and middle school students. Courses taught include coding, web development, robotics, and AI ethics.</p>
+                <button onclick = "location.assign('https://cengclass.org/')">visit website</button>
+           </div>
+           <div class = "community-item" style = "background-color: rgb(255, 240, 230)">
+                <img src = "/logos/cosmos logo.jpg" alt = "cosmos logo">
+                <h2>COSMOS UC IRVINE 2024</h2>
+                <p><br>Science and Engineering summer program based in University of California campuses. Participated in UC Irvine's Cluster 10 Structural Engineering cluster focused on sustainble building practices.</p>
+                <button onclick = "location.assign('https://cosmos382.wixsite.com/ucicosmos2024')">visit website</button>
+           </div>
+           <div class = "community-item" style = "background-color: rgb(255, 233, 233)">
+                <img src = "/logos/g803 logo.png" alt = "garage 803 racing logo">
+                <h2>GARAGE 803 RACING</h2>
+                <p><br>Non-profit high school solar car racing team based in Mountain View, CA. This team competes in Texas Solar Car Challenge every summer. Developed their website from scratch and implemented interactive 3d orbits of the car.</p>
+                <button onclick = "location.assign('https://garage803racing.org/')">visit website</button>
+           </div>
+           <div class = "community-item" style = "background-color: rgb(249, 241, 255);">
+                <img src = "/logos/slam logo.jpeg" alt = "mvhs slam magazine logo">
+                <h2>MVHS SLAM MAGAZINE</h2>
+                <p><br>Mountain View High School magazine team focused on writing and publishing articles focused on social issues. Participated in the Design subteam to make original graphic design elements. This club sells two issues per year.</p>
+                <button onclick = "location.assign('https://www.mvslammagazine.com/')">visit website</button>
+           </div>
+           <div class = "community-item" style = "background-color: rgb(225, 243, 255)">
+                <img src = "/logos/mvhacks logo.png" alt = "mountain view hacks 9.0 logo">
+                <h2>MOUNTAIN VIEW HACKS 9.0</h2>
+                <p><br>Bay Area high school hackathon at Google's Campus, led by Mountain View High School students. Participated in the Design team to provide illustrations and feedback to the website design and logo, and created event recap highlights.</p>
+                <button onclick = "location.assign('https://www.mvhacks.io/')">visit website</button>
+           </div>
+           <div class = "community-item" style = "background-color: rgb(231, 255, 241);">
+                <img src = "/logos/bc2m logo.jpeg" alt = "mvhs bc2m logo">
+                <h2>MVHS BRING CHANGE TO MIND</h2>
+                <p><br>Dedicated to mental health awareness and being open to anyone of all mental health experiences and backgrounds. Planned mini mental health activities and workshops.</p>
+                <button onclick = "location.assign('https://www.instagram.com/mvhs.bc2m')">visit website</button>
+           </div>
+        </section>
         <footer class = "footer">
             <div class = "icons">
                 <button onclick = "window.open('https://www.youtube.com/@small_j1337','_blank')"><img class = "youtube-logo" src = "/logos/yt logo.svg"></button>
@@ -222,7 +237,7 @@
             </div>
             <p class = "copyright">© Jerry Liang 2026</p>
         </footer>
-    </div>
+    </main>
     <script src = "/navbar.js"></script>
 </body>
 </html>
